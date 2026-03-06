@@ -42,6 +42,18 @@ body {
   overflow: hidden;
 }
 
+.table-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 800px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
 .card::before {
   content: "";
   position: absolute;
@@ -179,4 +191,161 @@ button[type="submit"].loading {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ── Action Buttons ──────────────────────────────────────────────────────── */
+.action-btns {
+  display: flex;
+  gap: 0.4rem;
+  justify-content: center;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 0.35rem 0.85rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
+}
+
+.btn-edit {
+  background: #e8f0fb;
+  color: #2a5dba;
+}
+
+.btn-edit:hover {
+  background: #ccdaf7;
+  box-shadow: 0 2px 8px rgba(42, 93, 186, 0.18);
+}
+
+.btn-delete {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.btn-delete:hover {
+  background: #f5c9be;
+  box-shadow: 0 2px 8px rgba(200, 75, 47, 0.18);
+}
+
+.btn-edit:active,
+.btn-delete:active {
+  transform: scale(0.96);
+}
+
+/* ── Modal Overlay ───────────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 22, 18, 0.45);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 12px 48px rgba(26, 22, 18, 0.18);
+  position: relative;
+  animation: slideUp 0.25s ease;
+}
+
+.modal::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2a5dba, #5b8def);
+  border-radius: 16px 16px 0 0;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Modal Buttons ───────────────────────────────────────────────────────── */
+.modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 0.8rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
+}
+
+#saveEditBtn {
+  background: #2a5dba;
+  color: #fff;
+}
+
+#saveEditBtn:hover {
+  background: #1e4a9a;
+  box-shadow: 0 4px 16px rgba(42, 93, 186, 0.3);
+}
+
+#saveEditBtn:disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.btn-cancel {
+  background: var(--bg);
+  color: var(--muted);
+  border: 1.5px solid var(--border) !important;
+}
+
+.btn-cancel:hover {
+  background: var(--border);
+  color: var(--ink);
+}
+
+.modal-actions button:active {
+  transform: scale(0.97);
+}
+
+#modalResponse {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+#modalResponse.error {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid #f0c4b8;
+}
+
+#modalResponse.success {
+  background: #e8f5ee;
+  color: #1e6e3e;
+  border: 1px solid #b6dfc6;
 }
