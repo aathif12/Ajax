@@ -1,0 +1,95 @@
+<!doctype html>
+<html>
+  <head>
+    <title>AJAX PHP Form</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @import "style.css";
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <p class="card-label">Registration</p>
+      <h2>User Form</h2>
+
+      <form id="userForm">
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="Enter your phone"
+            required
+          />
+        </div>
+
+        <button type="submit" id="submitBtn">Submit</button>
+      </form>
+
+      <p id="response"></p>
+    </div>
+
+    <script>
+      document
+        .getElementById("userForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const btn = document.getElementById("submitBtn");
+          const response = document.getElementById("response");
+
+          btn.textContent = "Submitting...";
+          btn.classList.add("loading");
+          response.className = "";
+          response.style.display = "none";
+
+          let formData = new FormData(this);
+
+          fetch("insert.php", {
+            method: "POST",
+            body: formData,
+          })
+            .then((res) => res.text())
+            .then((data) => {
+              response.innerHTML = data;
+              response.className = "success";
+              btn.textContent = "Submit";
+              btn.classList.remove("loading");
+            })
+            .catch(() => {
+              response.innerHTML = "Something went wrong. Please try again.";
+              response.className = "error";
+              btn.textContent = "Submit";
+              btn.classList.remove("loading");
+            });
+        });
+    </script>
+  </body>
+</html>
