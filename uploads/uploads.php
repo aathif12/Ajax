@@ -87,7 +87,6 @@ function saveUploadedImageAsWebP($file)
         return ['success' => false, 'message' => 'File size must be under 5MB.'];
     }
 
-    // Ensure uploads directory exists
     $uploadDir = './uploads/';
     if (!is_dir($uploadDir)) {
         mkdir($uploadDir, 0755, true);
@@ -175,7 +174,7 @@ if ($action == 'update') {
         exit;
     }
 
-    $filename = $existing['filename']; // Default: keep old filename
+    $filename = $existing['filename'];
 
 
     if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
@@ -189,7 +188,7 @@ if ($action == 'update') {
 
         $filename = $uploadResult['filename'];
 
-        // Delete old file
+
         $oldPath = './uploads/' . $existing['filename'];
         if (file_exists($oldPath)) {
             unlink($oldPath);
@@ -233,7 +232,7 @@ if ($action == 'delete') {
 
     if ($conn->query("DELETE FROM images WHERE id=$id")) {
         if (file_exists($filePath)) {
-            unlink($filePath); // Delete the physical .webp file
+            unlink($filePath);
         }
         echo json_encode(['success' => true, 'message' => 'Image deleted successfully.']);
     } else {
@@ -242,7 +241,7 @@ if ($action == 'delete') {
     exit;
 }
 
-// If no action matched
+
 echo json_encode(['success' => false, 'message' => 'Invalid action: ' . $action]);
 exit;
 

@@ -36,7 +36,7 @@
         <p id="response"></p>
     </div>
 
-    <!-- IMAGE UPLOAD CARD -->
+
     <div class="card">
         <p class="card-label">Upload</p>
         <h2>Image Upload</h2>
@@ -85,7 +85,6 @@
         </table>
     </div>
 
-    <!-- IMAGES TABLE -->
     <div class="table-card">
         <p class="card-label">Gallery</p>
         <h2>Uploaded Images</h2>
@@ -109,7 +108,6 @@
         </table>
     </div>
 
-    <!-- EDIT MODAL -->
     <div id="editModal" class="modal-overlay" style="display:none;">
         <div class="modal">
             <p class="card-label">Edit Record</p>
@@ -135,7 +133,6 @@
         </div>
     </div>
 
-    <!-- EDIT IMAGE MODAL -->
     <div id="editImageModal" class="modal-overlay" style="display:none;">
         <div class="modal">
             <p class="card-label">Edit Image</p>
@@ -196,7 +193,6 @@
                 });
         });
 
-        // Image Preview
         document.getElementById("image").addEventListener("change", function (e) {
             const file = e.target.files[0];
             if (file) {
@@ -211,7 +207,6 @@
             }
         });
 
-        // Image Form Submission
         document.getElementById("imageForm").addEventListener("submit", function (e) {
             e.preventDefault();
 
@@ -382,7 +377,6 @@
                 .catch(() => alert("Something went wrong."));
         }
 
-        // Fetch and display images
         function fetchImages() {
             let formData = new FormData();
             formData.append("action", "fetch");
@@ -418,7 +412,7 @@
                 });
         }
 
-        // Open edit image modal
+
         function openEditImageModal(id, title, filename) {
             document.getElementById("editImageId").value = id;
             document.getElementById("editImageTitle").value = title;
@@ -429,17 +423,15 @@
             document.getElementById("editImageModal").style.display = "flex";
         }
 
-        // Close image modal
         function closeImageModal() {
             document.getElementById("editImageModal").style.display = "none";
         }
 
-        // Click outside to close image modal
+
         document.getElementById("editImageModal").addEventListener("click", function (e) {
             if (e.target === this) closeImageModal();
         });
 
-        // Save image update
         function saveImageUpdate() {
             const id = document.getElementById("editImageId").value;
             const title = document.getElementById("editImageTitle").value.trim();
@@ -486,7 +478,6 @@
                 });
         }
 
-        // Delete image
         function deleteImage(id) {
             if (!confirm("Are you sure you want to delete this image?")) return;
 
@@ -506,7 +497,6 @@
                 .catch(() => alert("Something went wrong."));
         }
 
-        // Initial load
         fetchData();
         fetchImages();
     </script>
