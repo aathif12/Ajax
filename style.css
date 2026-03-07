@@ -24,10 +24,12 @@ body {
     radial-gradient(circle at 80% 80%, #dce8e0 0%, transparent 50%);
   min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   font-family: "DM Sans", sans-serif;
   padding: 2rem;
+  gap: 2rem;
 }
 
 .card {
@@ -110,6 +112,29 @@ input {
     border-color 0.2s,
     background 0.2s,
     box-shadow 0.2s;
+}
+
+input[type="file"] {
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+  padding: 0.5rem 1rem;
+  margin-right: 1rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--border);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: #ccc7bc;
 }
 
 input:focus {
@@ -210,7 +235,10 @@ button[type="submit"].loading {
   border: none;
   border-radius: 6px;
   cursor: pointer;
-  transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
+  transition:
+    background 0.18s,
+    transform 0.1s,
+    box-shadow 0.18s;
 }
 
 .btn-edit {
@@ -275,8 +303,14 @@ button[type="submit"].loading {
 }
 
 @keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* ── Modal Buttons ───────────────────────────────────────────────────────── */
@@ -296,7 +330,10 @@ button[type="submit"].loading {
   border: none;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.18s, transform 0.1s, box-shadow 0.18s;
+  transition:
+    background 0.18s,
+    transform 0.1s,
+    box-shadow 0.18s;
 }
 
 #saveEditBtn {
@@ -309,9 +346,20 @@ button[type="submit"].loading {
   box-shadow: 0 4px 16px rgba(42, 93, 186, 0.3);
 }
 
-#saveEditBtn:disabled {
+#saveEditBtn:disabled,
+#saveImageEditBtn:disabled {
   opacity: 0.65;
   pointer-events: none;
+}
+
+#saveImageEditBtn {
+  background: #2a5dba;
+  color: #fff;
+}
+
+#saveImageEditBtn:hover {
+  background: #1e4a9a;
+  box-shadow: 0 4px 16px rgba(42, 93, 186, 0.3);
 }
 
 .btn-cancel {
@@ -338,14 +386,118 @@ button[type="submit"].loading {
   text-align: center;
 }
 
-#modalResponse.error {
+#modalResponse.error,
+#imageModalResponse.error {
   background: var(--accent-light);
   color: var(--accent);
   border: 1px solid #f0c4b8;
 }
 
-#modalResponse.success {
+#modalResponse.success,
+#imageModalResponse.success {
   background: #e8f5ee;
   color: #1e6e3e;
   border: 1px solid #b6dfc6;
+}
+
+#imageResponse {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: 500;
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+
+#imageResponse.success {
+  background: #e8f5ee;
+  color: #1e6e3e;
+  border: 1px solid #b6dfc6;
+  display: block;
+}
+
+#imageResponse.error {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid #f0c4b8;
+  display: block;
+}
+
+#imageModalResponse {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-align: center;
+}
+/* ── Table Styling ───────────────────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+}
+
+thead {
+  background: linear-gradient(135deg, #f9f6f1 0%, #f5f0e8 100%);
+}
+
+th {
+  padding: 1rem;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 2px solid var(--border);
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.18s ease;
+}
+
+tbody tr:hover {
+  background: #faf8f3;
+}
+
+td {
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+  vertical-align: middle;
+}
+
+/* Empty state message */
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  font-style: italic;
+  padding: 2rem 1rem !important;
+}
+
+/* Responsive table for smaller screens */
+@media (max-width: 768px) {
+  table {
+    font-size: 0.85rem;
+  }
+
+  th,
+  td {
+    padding: 0.75rem 0.5rem;
+  }
+
+  .action-btns {
+    flex-direction: column;
+  }
+
+  .btn-edit,
+  .btn-delete {
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.75rem;
+  }
 }
